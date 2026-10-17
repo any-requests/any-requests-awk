@@ -1,40 +1,101 @@
-# Requests-Awk
+# requests-awk
+Awk
+BQN
+C
+Cap'n Proto
+Carbon
+CMake
+COBOL
+Common Lisp
+C++
+Crystal
+CUE
+Curry
+D
+Dart
+Dockerfile
+Eiffel
+Elixir
+Elm
+Emacs Lisp
+Erlang
+Factor
+Fantom
+Forth
+Fortran
+GDScript
+GLSL
+Gnuplot
+Haskell
+Haxe
+HLSL
+Idris
+Jsonnet
+Lean
+MATLAB
+Mercury
+Meson
+Mojo
+Move
+Nim
+Objective-C
+ObjectScript
+OCaml
+OpenCL
+Oz
+Pascal
+PL/SQL
+PowerShell
+Prolog
+PureScript
+ReScript
+Scheme
+Shell
+Smalltalk
+Solidity
+Standard ML
+Starlark
+Stata
+Swift
+SystemVerilog
+Tcl
+Thrift
+T-SQL
+Vala
+VBA
+Verilog
+VHDL
+Vim Script
+WebAssembly
+Wolfram Language
+Zig wrapper around requests-core (FFI shared library).
 
-> Part of the [crawler-requests](https://github.com/crawler-requests) family — a convenient `requests`-style HTTP client for **Awk**, built for crawlers and anti-bot scenarios.
+使用 FFI (requests_request / requests_free_response) 内嵌调用 Rust 核心，实现浏览器指纹一致性。
 
-**Requests-Awk** 是 [crawler-requests](https://github.com/crawler-requests) 家族中 **Awk** 语言的 HTTP 客户端，API 风格参考 Python 的 [`requests`](https://github.com/psf/requests)，内置 TLS / HTTP2 / JA3 / JA4 指纹定制能力，面向爬虫与反检测场景。
+## Quick start
 
-## 特性
+Place the platform-specific CLI binary in `libs/`:
 
-- 简洁、`requests` 风格的 API
-- 支持 HTTP / HTTPS / HTTP2
-- 支持 JA3 / JA4 / TLS 指纹自定义
-- （更多能力开发中）
-
-## 安装
-
-<!-- TODO: Awk 包管理器安装方式 -->
-
-## 快速上手
-
-<!-- TODO: Awk 示例代码 -->
-
-```awk
-// 伪代码示意，最终 API 以实现为准
-// resp = requests.get("https://example.com", ja3="chrome120")
-// print(resp.status_code, resp.text)
+```bash
+mkdir -p libs
+cp /path/to/requests-cli-linux-amd64 libs/
+chmod +x libs/requests-cli-linux-amd64
 ```
 
-## 状态
+## Usage
 
-🚧 规划中 / 早期开发（scaffold）。欢迎在 Issues 讨论 API 设计与参与实现。
+```bash
+# Get version
+./run.sh version
 
-## 相关
+# Make a request
+echo '{{"url":"https://httpbin.org/get","method":"GET"}}' | ./run.sh request
+```
 
-- 引擎库：[requests-go](https://github.com/crawler-requests/requests-go)（Go，uTLS）
-- 指纹评测：[tls-fingerprint-benchmark](https://github.com/crawler-requests/tls-fingerprint-benchmark)
-- 家族其他语言：见组织主页 <https://github.com/crawler-requests>
+## API
 
-## License
-
-Apache-2.0
+All wrappers expose the same interface:
+- `version()` - Get version string
+- `request(config)` - Send arbitrary request (config is JSON)
+- `get(url)` - Send GET request
+- `post(url, body)` - Send POST request
